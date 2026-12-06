@@ -34,8 +34,7 @@ The client posts the prompt to a companion server that talks to the model. That 
 in this repository, so a fresh clone renders the interface but the send button has nowhere to
 go.
 
-If you want to run it end to end, point `axios` at your own endpoint in the chat action or add
-a small Express service that accepts `{ prompt, botId }` and returns the reply text. The shape
+If you want to run it end to end, copy `client/.env.example` to `client/.env` and set `VUE_APP_API_BASE_URL` to your server, or add a small Express service that accepts `{ prompt, botId }` and returns the reply text. The shape
 the client expects is a single reply string; anything richer needs a matching change in the
 store.
 
@@ -47,3 +46,4 @@ store.
   a bot, as long as the backend knows the same id.
 - No tests. The only piece with real logic is the store action that sends a prompt and appends
   the reply, which would be the first thing to cover.
+
